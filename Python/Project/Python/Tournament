@@ -1,0 +1,35 @@
+import itertools
+
+def create_infinite_tournament(teams):
+    while True:
+        # Initial phase: Team 1 vs Team 2, Team 3 vs Team 4
+        yield teams[0], teams[1]
+        yield teams[2], teams[3]
+        
+        # Generate all possible match pairs for subsequent rounds
+        match_pairs = list(itertools.combinations(teams, 2))
+        
+        # Play the matches
+        for team1, team2 in match_pairs:
+            winner = simulate_match(team1, team2)
+            
+            if winner == team1:
+                print(f"{team1} vs {team2} (Winner: {winner})")
+                yield team1, team2
+            else:
+                print(f"{team1} vs {team2} (Winner: {winner})")
+                yield team2, team1
+
+def simulate_match(team1, team2):
+    # Simulate the match here; you can use a random function or any other logic
+    # For simplicity, we'll use random winner.
+    import random
+    return random.choice([team1, team2])
+
+if __name__ == "__main__":
+    teams = ["Team1", "Team2", "Team3", "Team4"]  # Four teams
+    tournament_generator = create_infinite_tournament(teams)
+
+    # Example: Print the first 10 match outcomes
+    for i in range(10):
+        match = next(tournament_generator)

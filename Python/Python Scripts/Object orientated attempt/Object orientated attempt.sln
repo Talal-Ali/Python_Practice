@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.32014.148
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{888888A0-9F3D-457C-B088-3A5042F75D52}") = "Object orientated attempt", "Object orientated attempt\Object orientated attempt.pyproj", "{90E40AEF-40D2-4249-BB21-EB27DC527764}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{90E40AEF-40D2-4249-BB21-EB27DC527764}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90E40AEF-40D2-4249-BB21-EB27DC527764}.Release|Any CPU.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9C7EADB6-EC76-4D51-A5FD-B691672B74DD}
+	EndGlobalSection
+EndGlobal

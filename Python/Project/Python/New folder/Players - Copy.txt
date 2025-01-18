@@ -1,0 +1,24 @@
+Talal,8.4,Adult,Mid fielder
+Asir,8.9,Adult,Striker
+Mekail,9.3,Adult,Striker
+Hassan,8.6,Adult,Striker
+Hayyan,8.3,Adult,Mid fielder
+Farahy,8.3,Adult,Goalie
+Samad,8.7,Adult,Striker
+Anas,8.7,Adult,Striker
+Saad,8.0,Adult,Defender
+Salman,8.4,Teens,Striker
+Usman,8.4,Teens,Striker
+Arib,8.2,Teens,Striker
+Ayyan,7.9,Teens,Mid fielder
+Mustafa,7.95,Teens,Striker
+Raeid,7.4,Teens,Defender
+Umair,7.7,Teens,Mid fielder
+Abbas,7.6,Teens,Striker
+Sohaib,7.2,Teens,Defender
+Ayyat,7.2,Children,Goalie
+Bilaljr,6.8,Children,Goalie
+Hassanjr,7.2,Children,Goalie
+Arham,7.1,Children,Goalie
+Husnain,6.5,Children,Goalie
+Hussnainjr,6.0,Children,Goalie

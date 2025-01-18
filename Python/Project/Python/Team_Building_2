@@ -1,0 +1,130 @@
+import random
+import datetime
+import math
+_input = str(input("Which of the text files do you want?     "))
+if _input == "Monday":
+    name = "g:/Python Pip/Textfiles/Weekday_Players_List.txt"
+elif _input == "Weekend":
+    name = "g:/Python Pip/Textfiles/Weekend_Players_List.txt"
+elif _input == "All":
+    name = "g:/Python Pip/Textfiles/Players.txt"
+
+class Player:
+    def __init__(self, name, points, age_class, occupation_class):
+        self.name = name
+        self.points = points
+        self.age_class = age_class
+        self.occupation_class = occupation_class
+        self.is_captain = False  # Initialize as non-captain
+
+def load_players_from_file(filename):
+    players = []
+    try:
+        with open(filename, 'r') as file:
+            for line in file:
+                data = line.strip().split(',')
+                name = data[0]
+                points = float(data[1])
+                age_class = data[2]
+                occupation_class = data[3]
+                players.append(Player(name, points, age_class, occupation_class))
+    except FileNotFoundError:
+        print(f"File '{filename}' not found. Please create the file and add player data.")
+    return players
+
+def save_players_to_file(players):
+    current_datetime = datetime.datetime.now()
+    formatted_datetime = current_datetime.strftime("%Y%m%d%H%M%S")
+    filename = f"G:/Python Pip/Textfiles/Today's_Players_{formatted_datetime}.txt"
+    
+    with open(filename, 'w') as file:
+        for player in players:
+            file.write(f"{player.name},{player.points},{player.age_class},{player.occupation_class}\n")
+
+def assign_captains(players):
+    # Sort players by points in descending order, then by age
+    players.sort(key=lambda x: (-x.points, x.age_class))
+    
+    # Find candidates for captaincy with the highest points
+    captain_candidates = [player for player in players if player.points == players[0].points]
+    
+    # If there are multiple candidates, choose randomly
+    captain = random.choice(captain_candidates)
+    captain.is_captain = True
+    return captain
+
+def create_balanced_teams(players, team_sizes):
+    players_copy = players[:]  # Create a copy of players list to avoid modifying the original
+    # Initialize empty teams
+    teams = [[] for _ in range(len(team_sizes))]
+    team_total_points = [0] * len(team_sizes)  # Store the total points for each team
+
+    # Assign captains
+    for team in teams:
+        captain = assign_captains(players_copy)
+        team.append(captain)
+        players_copy.remove(captain)
+        team_total_points[teams.index(team)] += captain.points
+
+    # Distribute the remaining players to the teams while maintaining balance
+    for i, player in enumerate(players_copy):
+        min_diff = float('inf')
+        best_team = None
+        for j, team in enumerate(teams):
+            if len(team) < team_sizes[j]:
+                diff = abs(team_total_points[j] + player.points - (sum(team_total_points) // len(teams)))
+                if diff < min_diff:
+                    min_diff = diff
+                    best_team = team
+                    best_team_index = j
+            
+        if best_team:
+            best_team.append(player)
+            team_total_points[best_team_index] += player.points
+
+    return teams
+
+def main():
+    filename = name
+    players = load_players_from_file(filename)
+
+    while True:
+        # Ask who is not coming
+        not_coming = input("Enter the names of players who aren't coming (comma-separated) or 'No one': ")
+        if not_coming.lower() != 'no one':
+            not_coming_names = not_coming.split(',')
+            players = [player for player in players if player.name not in not_coming_names]
+        
+        # Display the number of players left
+        num_players_left = len(players)
+        print(f"Players left: {num_players_left}")
+
+        # Keep the team formation as specified
+        team_sizes_input = input("Enter the number of players per team separated by hyphens (e.g., '7-7-7'): ")
+        team_sizes = [int(size) for size in team_sizes_input.split('-')]
+        
+        if sum(team_sizes) != num_players_left:
+            print("Team formation does not match the number of players. Please try again.")
+        else:
+            teams = create_balanced_teams(players, team_sizes)
+            print("\nTeam Roster:")
+            for i, team in enumerate(teams, start=1):
+                print(f"Team {i}:")
+                for player in team:
+                    if player.is_captain:
+                        print(f"Captain: {player.name} (Points: {player.points})")
+                    else:
+                        print(f"Player: {player.name} (Points: {player.points})")
+                print()
+            
+            print("Team formation successful.")
+
+            # Save the updated player data to a new file with a date
+            save_players_to_file(players)
+
+        retry = input("Enter 'Retry' to try again or any other key to exit: ")
+        if retry.lower() != 'retry':
+            break
+
+if __name__ == "__main__":
+    main()
